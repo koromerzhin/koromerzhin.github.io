@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouvrir dans Dramio</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #12121b; color: #f3f0ff; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+  .card { background: #1e1b2e; border-radius: 16px; padding: 28px 24px; max-width: 360px; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+  h1 { color: #b794f4; margin-top: 0; font-size: 28px; }
+  a.btn { display: block; background: #673ab7; color: #fff; text-decoration: none; padding: 14px 18px; border-radius: 10px; font-weight: 600; margin: 18px 0 10px; }
+  a.alt { color: #b794f4; font-size: 14px; }
+  p.muted { color: #a9a2bd; font-size: 14px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Dramio</h1>
+  <p id="title"><strong id="name">Chargement…</strong></p>
+  <a id="open" class="btn" href="#">Ouvrir dans Dramio</a>
+  <p><a id="web" class="alt" href="#">Voir sur nartodrama.com</a></p>
+  <p class="muted">Si l’application ne s’ouvre pas automatiquement, appuyez sur le bouton ci-dessus. Si Dramio n’est pas installé, utilisez le lien web.</p>
+</div>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var slug = (params.get('slug') || '').trim();
+  if (!/^[a-zA-Z0-9_-]{1,200}$/.test(slug)) {
+    slug = window.location.pathname.split('/').filter(Boolean).pop() || '';
+    if (!/^[a-zA-Z0-9_-]{1,200}$/.test(slug)) slug = '';
+  }
+  if (!slug) { document.getElementById('name').textContent = 'Lien invalide'; return; }
+  var appUrl = 'dramio://story/' + encodeURIComponent(slug);
+  var webUrl = 'https://nartodrama.com/detail/watch/' + encodeURIComponent(slug) + '?lang=fr-FR';
+  document.getElementById('open').href = appUrl;
+  document.getElementById('web').href = webUrl;
+  var pretty = slug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  document.getElementById('name').textContent = pretty;
+  document.getElementById('title').style.display = '';
+  setTimeout(function () { window.location.href = appUrl; }, 150);
+})();
+</script>
+</body>
+</html>
