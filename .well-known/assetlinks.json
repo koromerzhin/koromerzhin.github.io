@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.letoullecfr.dramio",
+      "sha256_cert_fingerprints": [
+        "0C:34:86:97:6F:66:0D:64:28:A8:7E:D7:4B:B8:4E:C1:B2:A5:7F:B8:15:33:35:CA:5D:C3:12:86:B6:5D:18:67"
+      ]
+    }
+  }
+]
